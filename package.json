@@ -6,9 +6,12 @@
   "author": "Vaadin Ltd",
   "license": "Apache-2.0",
   "type": "module",
+  "main": "vaadin-development-mode-detector.js",
   "scripts": {
-    "start": "polymer serve -H 0.0.0.0",
-    "build": "polymer build  --preset es5-bundled --entrypoint test/index.html",
-    "start:prod": "npm run build && polymer serve build/es5-bundled -H 0.0.0.0"
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0",
+    "vitest": "^4.0.0"
   }
 }
