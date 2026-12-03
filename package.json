@@ -1,14 +1,14 @@
 {
   "name": "@vaadin/vaadin-development-mode-detector",
   "version": "2.0.7",
-  "description": "Element for detecting that an application using Vaadin Elements is running in development mode",
+  "description": "Utility for detecting that an application using Vaadin components is running in development mode",
   "repository": "vaadin/vaadin-development-mode-detector",
   "author": "Vaadin Ltd",
   "license": "Apache-2.0",
   "type": "module",
   "main": "vaadin-development-mode-detector.js",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run && node --test test/no-bundler.test.js"
   },
   "devDependencies": {
     "jsdom": "^27.0.0",

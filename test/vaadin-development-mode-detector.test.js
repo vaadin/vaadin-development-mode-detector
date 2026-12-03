@@ -73,11 +73,30 @@ describe('vaadin-development-mode-detector', () => {
       expect(callback).toHaveBeenCalledWith({ value: 21 });
     });
 
-    it('does not run the callback in production mode', async () => {
+    it('runs the callback as is, ignoring vaadin-dev-mode comments', async () => {
+      const { runIfDevelopmentMode } = await detect();
+      function callback() {
+        /** vaadin-dev-mode:start
+        return 'commented';
+        vaadin-dev-mode:end **/
+        return 'plain';
+      }
+      expect(runIfDevelopmentMode(callback)).toBe('plain');
+    });
+
+    it('ignores a callback that is not a function', async () => {
+      const { runIfDevelopmentMode } = await detect();
+      expect(runIfDevelopmentMode(undefined)).toBeUndefined();
+    });
+
+    it('runs the callback only while developmentMode is true', async () => {
       const { runIfDevelopmentMode } = await detect({ dev: false });
       const callback = vi.fn(() => 'result');
       expect(runIfDevelopmentMode(callback)).toBeUndefined();
       expect(callback).not.toHaveBeenCalled();
+
+      window.Vaadin.developmentMode = true;
+      expect(runIfDevelopmentMode(callback)).toBe('result');
     });
   });
 });
